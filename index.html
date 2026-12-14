@@ -61,10 +61,22 @@ footer{padding:28px 0;color:var(--mut)}footer:before{content:"# "}
 .pj p{max-width:68ch}
 .pj a:before{content:"> ";color:var(--ok)}
 @media (prefers-reduced-motion:reduce){.track,.cur:after{animation:none}html{scroll-behavior:auto}}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0 16px}
+.gal figure{margin:0;flex:0 0 min(240px,72%);scroll-snap-align:start}
+.shot{display:block;width:100%;height:500px;overflow-y:auto;padding:0;border:6px solid var(--line);border-radius:26px;background:var(--card);cursor:zoom-in}
+.shot img{display:block;width:100%}
+figcaption{margin-top:8px;text-align:center;color:var(--mut);font-size:.85rem}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;width:min(440px,92vw);max-height:88vh}
+dialog::backdrop{background:#000c}dialog img{display:block;width:100%}#zx{position:sticky;top:0;margin-bottom:8px}
+.web{max-width:720px}.web .shot{height:540px;border-radius:10px;border-width:22px 4px 4px}
+dialog{width:min(900px,94vw)}
+.wall{columns:3 160px;column-gap:10px}
+.poster{display:block;width:100%;margin:0 0 10px;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card);cursor:zoom-in;break-inside:avoid}
+.poster img{display:block;width:100%}
 </style>
 </head>
 <body>
-<nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav><a href="#projects">Projects</a><a href="#design">Design</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <main>
 <section class="hero">
 <div>
@@ -95,101 +107,11 @@ footer{padding:28px 0;color:var(--mut)}footer:before{content:"# "}
 </div>
 </section>
 
-<section id="experience">
-<h2>git log --experience</h2>
-<ul class="tl">
-<li><b>Associate Software Engineer, Brain Station 23</b><span>2025 – 2026</span><div style="width:100%"><p>Worked on the Shopify team, building Shopify apps (plugins):</p><div class="grid"><div class="card spot"><h3>Courier integrations</h3><p>Apps connecting Shopify stores with third-party courier services.</p></div><div class="card spot"><h3>Store security</h3><p>Plugins addressing security concerns for Shopify stores.</p></div><div class="card spot"><h3>Multi-factor authentication</h3><p>MFA apps that add an extra verification step.</p></div></div><div class="tags"><span>Shopify apps</span><span>Third-party APIs</span><span>Authentication</span></div></div></li>
-<li><b>Graphics Instructor, IIT Short Course</b><span>2025 – 2026</span></li>
-<li><b>Lead Designer, IITSEC</b><span>2023 – 2026</span></li>
-<li><b>Graphics Master, EventSpark</b><span>2023 – 2024</span></li>
-<li><b>Design Team Member, ITVerse 2.0.2.3</b><span>2023</span></li>
-</ul>
-</section>
-
-<section id="about">
-<h2>cat about.md</h2>
-<div class="grid">
-<div class="card spot"><h3>Education</h3><p><b>BSc in Software Engineering</b><br>IIT, University of Dhaka, 2022 – 2026<br>CGPA 3.51</p><p><b>HSC</b>, Govt. Azizul Haque College<br>GPA 5.00</p><p><b>SSC</b>, Bogura Zilla School<br>GPA 5.00</p></div>
-<div class="card spot"><h3>Awards</h3><p><b>Rising Star</b>, UXplorer Quest, ITVerse 2023: designed a mobile UI for urban gardeners to connect.</p><p><b>2nd Runner-up</b>, Regional Mathematical Olympiad, Bogura, 2018</p></div>
-<div class="card spot"><h3>Leadership</h3><p><b>Convenor</b>, BASIS Student Chapter, DU</p><p><b>Webmaster</b>, IEEE Computer Society Student Chapter, DU</p><p><b>Planning &amp; Program Secretary</b>, IIT Software Engineers’ Community</p><p>Volunteer at ITVerse, Flutter Frenzy and an LLM workshop. Skilled in event planning and logistics.</p></div>
-<div class="card spot wide"><h3>Toolbox</h3><p><b>Languages:</b> Java, Python, C++, SQL, PHP, Dart</p><p><b>Web and mobile:</b> HTML, CSS, JavaScript, React, Node.js, FastAPI, Spring, Tailwind CSS, Flutter</p><p><b>Data and tools:</b> Pandas, NumPy, MySQL, Git, GitHub, Linux, Postman, Selenium, Notebook</p><p><b>Design:</b> Figma, Adobe Illustrator, Canva</p></div>
-</div>
-</section>
-
-<section id="contact">
-<div class="card beam" style="text-align:center;padding:40px 20px">
-<h2>Let’s build something</h2>
-<p>bsse1434@iit.du.ac.bd</p>
-<div class="row" style="justify-content:center"><button class="btn p" id="copy">Copy email</button></div>
-</div>
-</section>
-<footer>Md. Touhidur Rahman, Dhaka, Bangladesh</footer>
-</main>
-<script>
-const skills=['Java','Python','C++','Flutter','React','Node.js','FastAPI','Spring','Tailwind CSS','MySQL','Figma','Illustrator'];
-track.innerHTML=[...skills,...skills].map(s=>`<span>${s}</span>`).join('');
-document.querySelectorAll('.spot').forEach(e=>e.onpointermove=v=>{const r=e.getBoundingClientRect();e.style.setProperty('--x',v.clientX-r.left+'px');e.style.setProperty('--y',v.clientY-r.top+'px')});
-copy.onclick=async()=>{try{await navigator.clipboard.writeText('bsse1434@iit.du.ac.bd');copy.textContent='Email copied'}catch{copy.textContent='Select the address above to copy'}};
-
-const N=21,S=30,x=c.getContext('2d'),end=N*N-N-2,start=N+1;
-let wall,algo='A*',timer;
-const near=i=>[i-N,i+1,i+N,i-1];
-function make(){
-  wall=Array(N*N).fill(true);
-  const st=[start];wall[start]=false;
-  while(st.length){
-    const i=st.at(-1),r=i/N|0,k=i%N;
-    const o=[[r-2,k],[r+2,k],[r,k-2],[r,k+2]].filter(([a,b])=>a>0&&b>0&&a<N-1&&b<N-1&&wall[a*N+b]);
-    if(!o.length){st.pop();continue}
-    const [a,b]=o[Math.random()*o.length|0],n=a*N+b;
-    wall[n]=wall[(n+i)/2]=false;st.push(n);
-  }
-  for(let i=0;i<30;i++){const r=1+Math.random()*(N-2)|0,k=1+Math.random()*(N-2)|0;wall[r*N+k]=false}
-  solve();
-}
-function cell(i,col){x.fillStyle=col;x.fillRect(i%N*S+1,(i/N|0)*S+1,S-2,S-2)}
-function solve(){
-  clearInterval(timer);
-  const css=getComputedStyle(document.documentElement),v=n=>css.getPropertyValue(n).trim();
-  const h=i=>Math.abs((i/N|0)-(N-2))+Math.abs(i%N-(N-2));
-  const open=[start],from={[start]:-1},cost={[start]:0},seen=new Set(),order=[];
-  while(open.length){
-    if(algo==='A*')open.sort((a,b)=>cost[a]+h(a)-cost[b]-h(b));
-    const i=algo==='DFS'?open.pop():open.shift();
-    if(seen.has(i))continue;
-    seen.add(i);order.push(i);
-    if(i===end)break;
-    for(const n of near(i)){
-      if(wall[n]||seen.has(n))continue;
-      if(algo==='DFS'||!(n in from)||cost[i]+1<cost[n]){from[n]=i;cost[n]=cost[i]+1;open.push(n)}
-    }
-  }
-  const path=[];for(let i=end;i>=0;i=from[i])path.push(i);
-  x.clearRect(0,0,630,630);
-  wall.forEach((w,i)=>w&&cell(i,v('--line')));
-  cell(start,v('--pri'));cell(end,v('--hi'));
-  let t=0;
-  const visit=()=>{x.globalAlpha=.3;cell(order[t++],v('--pri'));x.globalAlpha=1};
-  const done=()=>{path.forEach(i=>cell(i,v('--hi')));stat.textContent=`${algo} explored ${order.length} cells and found a ${path.length-1}-step path.`};
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){while(t<order.length)visit();done();return}
-  stat.textContent=algo+' is searching…';
-  timer=setInterval(()=>{visit();if(t>=order.length){clearInterval(timer);done()}},25);
-}
-algos.onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.id==='new')return make();
-  algo=b.textContent;
-  algos.querySelectorAll('[aria-pressed]').forEach(o=>o.setAttribute('aria-pressed',o===b));
-  solve();
-};
-matchMedia('(prefers-color-scheme: dark)').onchange=solve;
-new MutationObserver(solve).observe(document.documentElement,{attributeFilter:['data-theme']});
-make();
-document.querySelectorAll('.art').forEach(a=>a.innerHTML=a.dataset.g.split('|').map(r=>[...r.slice(0,11)].map(k=>`<i class="${k}"></i>`).join('')).join(''));
-filters.onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  filters.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));
-  document.querySelectorAll('.pj article').forEach(a=>a.hidden=!!b.dataset.f&&!a.dataset.c.split(' ').includes(b.dataset.f));
-};
-</script>
-</body>
-</html>
+<section id="design">
+<h2>open ./design/greenscape</h2>
+<p><b>Rising Star</b>, UXplorer Quest, ITVerse 2.0 (2023)</p>
+<p>Brief: design a mobile app UI that helps urban users garden and connect with a like-minded community. GreenScape brings together an AI gardener, a task calendar, a community feed and a marketplace.</p>
+<div class="tags"><span>UI/UX</span><span>Mobile app</span><span>Team project</span></div>
+<p>Swipe to browse, tap to enlarge. Scroll inside tall screens.</p>
+<div class="gal">
+<figure><button class="shot" aria-label="Enlarge AI gardener welcome"><img src="data:image/webp;base64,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
