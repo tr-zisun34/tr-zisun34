@@ -4,52 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Md. Touhidur Rahman, Software Engineer</title>
-<meta name="claude:search" content="Personal portfolio of Md. Touhidur Rahman, a software engineer and designer. Visitors can browse projects, experience and awards, and watch BFS, DFS or A* solve a maze. Modern shadcn-style cards with spotlight and border-beam effects.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Personal portfolio of Md. Touhidur Rahman, a software engineer and designer. Visitors can browse projects, experience and awards, and watch BFS, DFS or A* solve a maze. Styled like a developer terminal with monospace type and window frames.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbfcff;--fg:#0c1633;--mut:#566182;--card:#fff;--line:#dfe4f2;--pri:#1f5fd6;--on:#fff;--hi:#ffb224;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080d1d;--fg:#eaefff;--mut:#98a3c6;--card:#0f1730;--line:#222d51;--pri:#6c9dff;--on:#07102a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#080d1d;--fg:#eaefff;--mut:#98a3c6;--card:#0f1730;--line:#222d51;--pri:#6c9dff;--on:#07102a;color-scheme:dark}
+:root{--bg:#f5f7f8;--fg:#17202a;--mut:#52606d;--card:#fff;--line:#d3dbe1;--pri:#086a83;--on:#fff;--hi:#b86e00;--ok:#3d7a14;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--fg:#d6deeb;--mut:#8b98ad;--card:#131a24;--line:#283344;--pri:#5ccfe6;--on:#07131a;--hi:#ffcc66;--ok:#a6d96a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1117;--fg:#d6deeb;--mut:#8b98ad;--card:#131a24;--line:#283344;--pri:#5ccfe6;--on:#07131a;--hi:#ffcc66;--ok:#a6d96a;color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*:before,*:after{box-sizing:inherit}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 'Instrument Sans',system-ui,sans-serif}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(#000,transparent 70%)}
-main,nav{max-width:1040px;margin:auto;padding-left:20px;padding-right:20px}
-nav{display:flex;gap:18px;flex-wrap:wrap;padding-top:18px;font-weight:600}
-nav a{color:var(--mut);text-decoration:none}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0}
-h1{font-size:clamp(2.7rem,8vw,5rem);font-weight:800;letter-spacing:-.03em}
-h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:22px}
-h3{font-size:1.25rem}
-section{padding:56px 0}
-p{margin:8px 0;color:var(--mut)}
-a{color:var(--pri)}
-.hero{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{font:600 .92rem 'Instrument Sans',sans-serif;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:9px 16px;border-radius:8px;text-decoration:none;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 'JetBrains Mono',ui-monospace,monospace}
+main,nav{max-width:1040px;margin:auto;padding-left:18px;padding-right:18px}
+nav{display:flex;gap:20px;flex-wrap:wrap;padding-top:16px}
+nav a{color:var(--mut);text-decoration:none}nav a:before{content:"./";color:var(--ok)}
+h1,h2,h3{line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,6vw,3.6rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.25rem,3.5vw,1.8rem);margin-bottom:22px}h2:before{content:"$ ";color:var(--ok)}
+h3{font-size:1.1rem;color:var(--pri)}
+section{padding:48px 0}p{margin:8px 0;color:var(--mut)}a{color:var(--pri)}
+.prompt{color:var(--ok)}
+.cur:after{content:"▋";color:var(--hi);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{font:inherit;font-size:.85rem;border:1px solid var(--line);background:transparent;color:var(--fg);padding:7px 13px;border-radius:4px;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--pri)}
 .btn.p,.btn[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:var(--on)}
-:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;overflow:hidden}
-.spot:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px at var(--x) var(--y),color-mix(in srgb,var(--pri) 18%,transparent),transparent)}
-.spot:hover:after{opacity:1}
-@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
-.beam{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--a),var(--line) 70%,var(--pri),var(--hi),var(--line)) border-box;animation:beam 6s linear infinite}
-@keyframes beam{to{--a:360deg}}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+.beam:before{content:"● ● ●";display:block;color:var(--mut);letter-spacing:3px;font-size:.75rem;border-bottom:1px solid var(--line);margin:-8px 0 16px;padding-bottom:6px}
 canvas{width:100%;display:block;aspect-ratio:1}
-.marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.track{display:flex;gap:36px;width:max-content;animation:mq 35s linear infinite;font:500 1.15rem 'Bricolage Grotesque',sans-serif}
-.marquee:hover .track{animation-play-state:paused}
+.marquee{overflow:hidden;border-block:1px dashed var(--line);padding:12px 0}
+.track{display:flex;gap:32px;width:max-content;animation:mq 35s linear infinite;color:var(--mut)}
+.track span:before{content:"--";color:var(--hi)}
 @keyframes mq{to{transform:translateX(-50%)}}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
-.wide{grid-column:1/-1}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
-.tags span{font-size:.8rem;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.wide{grid-column:1/-1}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;font-size:.8rem;color:var(--hi)}
+.tags span:before{content:"["}.tags span:after{content:"]"}
 ul.tl{list-style:none;padding:0;margin:0}
-.tl li{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
-.tl span{color:var(--mut)}
-footer{padding:28px 0;color:var(--mut)}
-@media (prefers-reduced-motion:reduce){.beam,.track{animation:none}html{scroll-behavior:auto}}
+.tl>li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 14px 18px;border-left:2px solid var(--line);position:relative}
+.tl>li:before{content:"";position:absolute;left:-6px;top:22px;width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.tl>li>span{color:var(--hi)}
+footer{padding:28px 0;color:var(--mut)}footer:before{content:"# "}
+.pj article{display:flex;flex-direction:column;align-items:flex-start}
+.pj article:hover{border-color:var(--pri)}.pj article[hidden]{display:none}
+.pj .art{align-self:stretch;display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin-bottom:16px;padding:10px;background:var(--bg);border-radius:4px}
+.art i{aspect-ratio:1;background:var(--line)}.art.dot i{border-radius:50%}.art i.p{background:var(--pri)}.art i.h{background:var(--hi)}
+.pj .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;align-items:center}.feat .art{margin:0}
+.grid.pj{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+.pj article,.pj .feat{display:block;border:0;border-bottom:1px solid var(--line);border-left:3px solid transparent;border-radius:0;background:transparent;padding:22px 18px}
+.pj article:last-child{border-bottom:0}
+.pj article:hover{border-left-color:var(--pri);background:color-mix(in srgb,var(--pri) 7%,transparent)}
+.pj article[hidden]{display:none}
+.pj .art{display:none}
+.pj h3,.pj .feat h3{font-size:1.15rem}.pj h3:after{content:"/";color:var(--mut)}
+.pj p{max-width:68ch}
+.pj a:before{content:"> ";color:var(--ok)}
+@media (prefers-reduced-motion:reduce){.track,.cur:after{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -57,8 +68,9 @@ footer{padding:28px 0;color:var(--mut)}
 <main>
 <section class="hero">
 <div>
+<div class="prompt">$ <span class="cur">whoami</span></div>
 <h1>Md. Touhidur Rahman</h1>
-<p style="font-size:1.2rem">Software engineer from Dhaka who also designs. I build web and mobile apps, and I care how they look and feel.</p>
+<p>Software engineer from Dhaka who also designs. I build web and mobile apps, and I care how they look and feel.</p>
 <div class="row"><a class="btn p" href="#projects">View projects</a><a class="btn" href="https://github.com/tr-zisun34" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://linkedin.com/in/md-touhidur-rahman-402141348" target="_blank" rel="noopener">LinkedIn</a></div>
 </div>
 <div class="card beam">
@@ -71,19 +83,20 @@ footer{padding:28px 0;color:var(--mut)}
 <div class="marquee"><div class="track" id="track"></div></div>
 
 <section id="projects">
-<h2>Projects</h2>
-<div class="grid">
-<article class="card spot wide"><h3>ParkKoro</h3><p>A smart parking-space sharing app with real-time availability, easy booking and integrated payments, built for both drivers and space owners.</p><div class="tags"><span>Flutter</span><span>Flask</span><span>PostgreSQL</span></div><a href="https://github.com/tr-zisun34/ParkKoro.git" target="_blank" rel="noopener">View code</a></article>
-<article class="card spot"><h3>Gomoku AI</h3><p>A Gomoku opponent using strategic heuristics and minimax with alpha-beta pruning, playable in the browser.</p><div class="tags"><span>Python</span><span>HTML</span><span>JavaScript</span></div><a href="https://github.com/tr-zisun34/GOMOKU..ft-Beta_Psi_Kappa.git" target="_blank" rel="noopener">View code</a></article>
-<article class="card spot"><h3>Maze Solver</h3><p>A goal-based maze game that visualizes solution paths with BFS, DFS, Dijkstra and A*.</p><div class="tags"><span>C</span><span>Graphics.h</span></div><a href="https://github.com/tr-zisun34/SPL-1.git" target="_blank" rel="noopener">View code</a></article>
-<article class="card spot"><h3>AgroPlus</h3><p>A mobile app that recommends crops from soil and climate data and estimates the profit for the recommended crop.</p><div class="tags"><span>Flutter</span><span>FastAPI</span><span>PostgreSQL</span><span>XGBoost</span></div><a href="https://github.com/tr-zisun34/agroPlus" target="_blank" rel="noopener">View code</a></article>
-<article class="card spot"><h3>Electricity Theft Detection</h3><p>A machine learning system that flags suspicious consumption patterns for smart grid security, using the SGCC dataset.</p><div class="tags"><span>FA-XGBoost</span><span>FastAPI</span><span>PostgreSQL</span></div><a href="https://github.com/tr-zisun34/electricity-theft-detection" target="_blank" rel="noopener">View code</a></article>
-<article class="card spot"><h3>Wumpus World AI</h3><p>A logic-based agent that reasons from percepts to find safe paths and reach the gold on a 10×10 grid.</p><div class="tags"><span>Python</span><span>Tkinter</span><span>Propositional logic</span></div><a href="https://github.com/tr-zisun34/WumpusWorldAI" target="_blank" rel="noopener">View code</a></article>
+<h2>ls ./projects</h2>
+<div class="row" id="filters" style="margin:0 0 20px"><button class="btn" data-f="" aria-pressed="true">All</button><button class="btn" data-f="app" aria-pressed="false">Apps</button><button class="btn" data-f="ai" aria-pressed="false">AI and ML</button><button class="btn" data-f="game" aria-pressed="false">Games</button></div>
+<div class="grid pj">
+<article class="card spot wide feat" data-c="app"><div class="art" data-g="pp.hh.pp.hh|pp.hh.pp.hh|...........|hh.pp.hh.pp|hh.pp.hh.pp"></div><div><h3>ParkKoro</h3><p>A smart parking-space sharing app with real-time availability, easy booking and integrated payments, built for both drivers and space owners.</p><div class="tags"><span>Flutter</span><span>Flask</span><span>PostgreSQL</span></div><a href="https://github.com/tr-zisun34/ParkKoro.git" target="_blank" rel="noopener">View code</a></div></article>
+<article class="card spot" data-c="ai game"><div class="art dot" data-g="...h.......|..p.h.....|...p.h....|....pph...|..........h"></div><h3>Gomoku AI</h3><p>A Gomoku opponent using strategic heuristics and minimax with alpha-beta pruning, playable in the browser.</p><div class="tags"><span>Python</span><span>HTML</span><span>JavaScript</span></div><a href="https://github.com/tr-zisun34/GOMOKU..ft-Beta_Psi_Kappa.git" target="_blank" rel="noopener">View code</a></article>
+<article class="card spot" data-c="game"><div class="art" data-g="hhhp.pppp.p|.phppp...pp|pphhhhh.p..|p.p.p.hhhp.|ppp.ppp.hhh"></div><h3>Maze Solver</h3><p>A goal-based maze game that visualizes solution paths with BFS, DFS, Dijkstra and A*.</p><div class="tags"><span>C</span><span>Graphics.h</span></div><a href="https://github.com/tr-zisun34/SPL-1.git" target="_blank" rel="noopener">View code</a></article>
+<article class="card spot" data-c="app ai"><div class="art" data-g="..........h|.......p..p|.....p.p..p|..p..p.p..p|p.p..p.p..p"></div><h3>AgroPlus</h3><p>A mobile app that recommends crops from soil and climate data and estimates the profit for the recommended crop.</p><div class="tags"><span>Flutter</span><span>FastAPI</span><span>PostgreSQL</span><span>XGBoost</span></div><a href="https://github.com/tr-zisun34/agroPlus" target="_blank" rel="noopener">View code</a></article>
+<article class="card spot" data-c="ai"><div class="art" data-g="......h....|......h....|.p....h..p.|ppp.p.h.ppp|ppppp.hpppp"></div><h3>Electricity Theft Detection</h3><p>A machine learning system that flags suspicious consumption patterns for smart grid security, using the SGCC dataset.</p><div class="tags"><span>FA-XGBoost</span><span>FastAPI</span><span>PostgreSQL</span></div><a href="https://github.com/tr-zisun34/electricity-theft-detection" target="_blank" rel="noopener">View code</a></article>
+<article class="card spot" data-c="ai game"><div class="art" data-g="....p....h.|.......ppp.|..p....p...|.pppppp..p.|.p........."></div><h3>Wumpus World AI</h3><p>A logic-based agent that reasons from percepts to find safe paths and reach the gold on a 10×10 grid.</p><div class="tags"><span>Python</span><span>Tkinter</span><span>Propositional logic</span></div><a href="https://github.com/tr-zisun34/WumpusWorldAI" target="_blank" rel="noopener">View code</a></article>
 </div>
 </section>
 
 <section id="experience">
-<h2>Experience</h2>
+<h2>git log --experience</h2>
 <ul class="tl">
 <li><b>Associate Software Engineer, Brain Station 23</b><span>2025 – 2026</span><div style="width:100%"><p>Worked on the Shopify team, building Shopify apps (plugins):</p><div class="grid"><div class="card spot"><h3>Courier integrations</h3><p>Apps connecting Shopify stores with third-party courier services.</p></div><div class="card spot"><h3>Store security</h3><p>Plugins addressing security concerns for Shopify stores.</p></div><div class="card spot"><h3>Multi-factor authentication</h3><p>MFA apps that add an extra verification step.</p></div></div><div class="tags"><span>Shopify apps</span><span>Third-party APIs</span><span>Authentication</span></div></div></li>
 <li><b>Graphics Instructor, IIT Short Course</b><span>2025 – 2026</span></li>
@@ -94,7 +107,7 @@ footer{padding:28px 0;color:var(--mut)}
 </section>
 
 <section id="about">
-<h2>About</h2>
+<h2>cat about.md</h2>
 <div class="grid">
 <div class="card spot"><h3>Education</h3><p><b>BSc in Software Engineering</b><br>IIT, University of Dhaka, 2022 – 2026<br>CGPA 3.51</p><p><b>HSC</b>, Govt. Azizul Haque College<br>GPA 5.00</p><p><b>SSC</b>, Bogura Zilla School<br>GPA 5.00</p></div>
 <div class="card spot"><h3>Awards</h3><p><b>Rising Star</b>, UXplorer Quest, ITVerse 2023: designed a mobile UI for urban gardeners to connect.</p><p><b>2nd Runner-up</b>, Regional Mathematical Olympiad, Bogura, 2018</p></div>
@@ -172,6 +185,11 @@ algos.onclick=e=>{
 matchMedia('(prefers-color-scheme: dark)').onchange=solve;
 new MutationObserver(solve).observe(document.documentElement,{attributeFilter:['data-theme']});
 make();
+document.querySelectorAll('.art').forEach(a=>a.innerHTML=a.dataset.g.split('|').map(r=>[...r.slice(0,11)].map(k=>`<i class="${k}"></i>`).join('')).join(''));
+filters.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  filters.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  document.querySelectorAll('.pj article').forEach(a=>a.hidden=!!b.dataset.f&&!a.dataset.c.split(' ').includes(b.dataset.f));
+};
 </script>
 </body>
 </html>
